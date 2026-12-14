@@ -43,13 +43,19 @@ const trust = [
         <Picture style="--i:1" src={coryHero} formats={["avif"]} fallbackFormat="webp" widths={[480, 800, 1100, 1424]} sizes="(max-width: 860px) 92vw, 46vw" alt="Cory Harvey in a navy suit, hand resting at his chin" loading="eager" fetchpriority="high" />
       </div>
     </div>
-    <div class="wrap hero__strip-wrap">
-      <a class="hero__strip" href="/good-standing-checker/">
-        <span class="hero__tag">Free tool</span>
-        <span class="hero__strip-text">Virginia LLC fee due soon?</span>
-        <strong>Check My Due Date</strong>
-        <span class="hero__chip" aria-hidden="true"><Icon name="ph:arrow-up-right-bold" /></span>
-      </a>
+  </section>
+
+  <section class="due" aria-labelledby="due-title">
+    <div class="wrap due__in">
+      <span class="due__icon" aria-hidden="true">
+        <Icon name="ph:calendar-check" />
+      </span>
+      <div class="due__copy">
+        <p class="due__tag">Free tool for Virginia LLC owners</p>
+        <h2 id="due-title" class="due__title">Is your <em>$50 annual fee</em> coming due?</h2>
+        <p class="due__text">Pick the month your LLC was formed. See your due date and the cancellation deadline in seconds.</p>
+      </div>
+      <a class="btn due__btn" href="/good-standing-checker/">Check My Due Date</a>
     </div>
   </section>
 
@@ -152,42 +158,43 @@ const trust = [
 
 <style>
   /* hero */
-  .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--navy-900); display: grid; grid-template-rows: minmax(0, 1fr) auto; height: clamp(38rem, calc(100svh - var(--header-h)), 54rem); }
+  .hero { --hero-h: clamp(36rem, calc(100svh - var(--header-h)), 52rem); position: relative; isolation: isolate; overflow: hidden; background: var(--navy-900); display: grid; min-height: var(--hero-h); }
   .hero__sky { position: absolute; inset: auto 0 0 0; width: 100%; height: 46%; object-fit: cover; object-position: 50% 45%; opacity: 0.5; z-index: -1; mask-image: linear-gradient(to top, #000 55%, transparent); }
-  .hero__in { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: clamp(1rem, 3vw, 3rem); align-items: end; min-height: 0; }
+  .hero__in { display: grid; align-self: stretch; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: clamp(1rem, 3vw, 3rem); align-items: end; min-height: 0; }
   .hero__copy { align-self: center; padding-block: clamp(2.5rem, 6vw, 5rem); display: grid; gap: 1.6rem; justify-items: start; }
   .hero h1 { font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.1rem); max-width: 15ch; }
   .hero__sub { font-size: var(--step-1); line-height: 1.45; color: var(--on-dark-soft); max-width: 31ch; }
   .hero__slogan { font-family: var(--font-accent); font-style: italic; font-size: var(--step-2); color: var(--brass); letter-spacing: 0.02em; }
   .hero__photo { align-self: end; min-height: 0; height: 100%; display: flex; align-items: flex-end; }
   .hero__photo :global(picture) { display: block; width: 100%; }
-  .hero__photo :global(img) { width: 100%; max-height: calc(clamp(38rem, calc(100svh - var(--header-h)), 54rem) - 5.5rem); object-fit: contain; object-position: 50% 100%; mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.35) 14%, #000 40%, #000 92%, transparent 100%), linear-gradient(to top, transparent 0%, #000 16%);
+  .hero__photo :global(img) { width: 100%; max-height: calc(var(--hero-h) - 1.5rem); object-fit: contain; object-position: 50% 100%; mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.35) 14%, #000 40%, #000 92%, transparent 100%), linear-gradient(to top, transparent 0%, #000 16%);
     -webkit-mask-composite: source-in; mask-composite: intersect; }
-  .hero__strip-wrap { padding-bottom: 1.25rem; }
-  .hero__strip {
-    display: flex; align-items: center; gap: 1rem; min-height: 3.75rem; padding: 0.45rem 0.5rem 0.45rem 0.55rem;
-    border-radius: 999px; background: rgb(8 25 49 / 0.55); border: 1px solid rgb(255 255 255 / 0.14);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 20px 40px -24px rgb(0 0 0 / 0.8);
-    backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2);
-    color: var(--on-dark) !important; text-decoration: none; font-size: var(--step-0);
-    transition: border-color 200ms ease, background-color 200ms ease;
-  }
-  .hero__tag { flex: none; padding: 0.5rem 0.85rem; border-radius: 999px; background: rgb(209 169 84 / 0.14); color: var(--brass-bright); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.02em; }
-  .hero__strip-text { color: var(--on-dark-soft); }
-  .hero__strip strong { margin-left: auto; font-weight: 600; color: var(--white); white-space: nowrap; }
-  .hero__chip { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: linear-gradient(180deg, #ebcb86, #c99a3e); color: var(--navy-900); transition: transform 220ms var(--ease-out); }
-  .hero__chip :global(svg) { width: 1.1rem; height: 1.1rem; }
-  @media (max-width: 380px) { .hero__tag { display: none; } .hero__strip { padding-left: 1.25rem; } }
-  @media (hover: hover) and (pointer: fine) { .hero__strip:hover { border-color: rgb(209 169 84 / 0.5); background: rgb(8 25 49 / 0.7); } .hero__strip:hover .hero__chip { transform: rotate(45deg); } }
+  /* due-date band: sits just under the hero */
+  .due { position: relative; background: var(--navy-950); color: var(--on-dark); border-top: 1px solid rgb(209 169 84 / 0.45); }
+  .due::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60rem 18rem at 85% 0%, rgb(28 79 196 / 0.22), transparent 70%); pointer-events: none; }
+  .due__in { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(1.25rem, 3vw, 2.5rem); padding-block: clamp(2rem, 4vw, 2.75rem); }
+  .due__icon { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 14px; border: 1px solid rgb(209 169 84 / 0.5); background: linear-gradient(180deg, rgb(209 169 84 / 0.16), rgb(209 169 84 / 0.04)); color: var(--brass-bright); }
+  .due__icon :global(svg) { width: 2.25rem; height: 2.25rem; }
+  .due__copy { display: grid; gap: 0.4rem; min-width: 0; }
+  .due__tag { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass); }
+  .due__title { font-size: var(--step-2); line-height: 1.1; color: var(--white); }
+  .due__title em { white-space: nowrap; }
+  .due__text { color: var(--on-dark-soft); max-width: 52ch; }
+  .due__btn { white-space: nowrap; }
   @media (max-width: 860px) {
-    .hero { height: auto; }
+    .due__in { grid-template-columns: 1fr; justify-items: start; gap: 1.1rem; }
+    .due__icon { width: 3.5rem; height: 3.5rem; border-radius: 12px; }
+    .due__icon :global(svg) { width: 1.75rem; height: 1.75rem; }
+    .due__btn { width: 100%; justify-content: center; }
+  }
+  @media (max-width: 860px) {
+    .hero { min-height: 0; }
     .hero__in { grid-template-columns: 1fr; gap: 0; }
     .hero__copy { padding-block: 2.25rem 1.5rem; gap: 1.25rem; }
     .hero__photo { height: auto; }
     .hero__photo :global(img) { max-height: 21rem; }
     .hero .btn-row { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); }
     .hero__copy { min-width: 0; }
-    .hero__strip-text { display: none; }
     .hero__sky { height: 40%; }
   }
 
