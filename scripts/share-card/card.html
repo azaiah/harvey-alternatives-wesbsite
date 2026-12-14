@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Geist;src:url(../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'Instrument Serif';font-style:italic;src:url(../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2) format('woff2')}
+*{margin:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{font-family:Geist,sans-serif;color:#f4f7fc;position:relative;
+  background:radial-gradient(900px 620px at 88% 30%,#1a4079 0%,#12305a 28%,#081931 62%,#050f20 100%)}
+.sky{position:absolute;left:0;right:0;bottom:0;height:330px;background:url(../../src/assets/brand/richmond-skyline-duotone.jpg) center 62%/1300px auto no-repeat;
+  opacity:.34;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%,#000 80%,transparent 100%),linear-gradient(90deg,#000 0%,#000 45%,transparent 75%);-webkit-mask-composite:source-in}
+.grain{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,15,32,0) 55%,rgba(5,15,32,.75) 100%)}
+.frame{position:absolute;inset:22px;border:1px solid rgba(209,169,84,.42);border-radius:4px;pointer-events:none}
+.ring{position:absolute;width:540px;height:540px;left:672px;top:38px;border-radius:50%;
+  border:2px solid rgba(209,169,84,.85);box-shadow:0 0 0 14px rgba(209,169,84,.07),inset 0 0 80px rgba(143,176,255,.18)}
+.ring2{position:absolute;width:580px;height:580px;left:652px;top:18px;border-radius:50%;border:1px dashed rgba(209,169,84,.35)}
+.halo{position:absolute;width:520px;height:520px;left:682px;top:48px;border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,rgba(143,176,255,.38),rgba(28,79,196,.18) 45%,rgba(8,25,49,0) 70%)}
+.cory{position:absolute;right:-16px;bottom:0;height:590px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 16%,#000 100%),linear-gradient(180deg,#000 88%,rgba(0,0,0,.85) 100%);-webkit-mask-composite:source-in;filter:drop-shadow(-18px 10px 40px rgba(2,8,20,.55))}
+.left{position:absolute;left:66px;top:58px;width:610px}
+.logo{display:flex;align-items:center;gap:14px}
+.logo svg{height:58px;width:auto}
+.name{font-weight:600;font-size:25px;letter-spacing:-.01em;line-height:1}
+.sub{margin-top:7px;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#d1a954}
+h1{margin-top:44px;font-weight:620;font-size:60px;line-height:1.02;letter-spacing:-.038em}
+h1 em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:#e3c078;letter-spacing:-.01em;font-size:1.1em}
+.rule{width:72px;height:3px;background:linear-gradient(90deg,#ebcb86,#bf953b);margin:28px 0 22px;border-radius:2px}
+.svc{display:flex;gap:8px;flex-wrap:nowrap}
+.svc span{white-space:nowrap;font-size:16px;font-weight:500;padding:7px 13px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.06);color:#e8eef9}
+.foot{position:absolute;left:66px;bottom:50px;display:flex;align-items:center;gap:20px}
+.btn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 10px 0 24px;border-radius:999px;font-weight:650;font-size:19px;color:#081931;
+  background:linear-gradient(180deg,#ebcb86 0%,#d1a954 55%,#bf953b 100%);box-shadow:0 10px 26px -10px rgba(209,169,84,.6)}
+.chip{width:34px;height:34px;border-radius:50%;background:#081931;display:grid;place-items:center}
+.chip svg{width:16px;height:16px}
+.area{font-size:17px;color:#b9c7e0;line-height:1.35}
+.area b{display:block;font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;font-size:24px;color:#e3c078;letter-spacing:.01em}
+</style></head><body>
+<div class="sky"></div><div class="grain"></div>
+<div class="halo"></div><div class="ring2"></div><div class="ring"></div>
+<div class="frame"></div>
+<img class="cory" src="../../src/assets/cory/cory-hero.png">
+<div class="left">
+  <div class="logo">
+    <svg viewBox="640 440 768 892"><path d="M1024 462Q860 540 669.5 556L669.5 960C669.5 1130 860 1230 1024 1308C1187 1230 1377.5 1130 1377.5 960L1377.5 556Q1187 540 1024 462Z" fill="none" stroke="#d1a954" stroke-width="30"/><path fill="#fff" d="M781 698h46v137h146V698h45v321h-45V877H827v142h-46z"/><path fill="#fff" fill-rule="evenodd" d="M1109 698h46l132 321h-49l-37-90h-138l-37 90h-49zM1132 760l-52.5 128h105z"/></svg>
+    <div><div class="name">Harvey Alternatives</div><div class="sub">Administrative &amp; Compliance Support</div></div>
+  </div>
+  <h1>Your Richmond business, organized and in <em>good&nbsp;standing.</em></h1>
+  <div class="rule"></div>
+  <div class="svc"><span>Business admin</span><span>Mobile notary</span><span>Fingerprinting</span><span>LLC due dates</span></div>
+</div>
+<div class="foot">
+  <span class="btn">Book Cory <span class="chip"><svg viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6" stroke="#e3c078" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+  <span class="area"><b>Plan · Comply · Grow</b>Richmond · Henrico · Hanover</span>
+</div>
+</body></html>
