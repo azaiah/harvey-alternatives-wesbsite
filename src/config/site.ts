@@ -7,8 +7,8 @@ export const site = {
   descriptor: 'Business Administrative and Compliance Support Services',
   slogan: 'Plan · Comply · Grow',
   tagline: 'Your Partner in Building a Stronger Tomorrow',
-  // TODO: replace once Cory buys a domain.
-  url: 'https://harveyalternatives.com',
+  // Comes from astro.config.mjs (Netlify's URL at build time; placeholder locally).
+  url: import.meta.env.SITE as string,
   phone: { display: '(804) 263-2194', href: 'tel:+18042632194' },
   secondPhone: { display: '(804) 653-2260', href: 'tel:+18046532260' },
   email: 'cory70.69@gmail.com',
