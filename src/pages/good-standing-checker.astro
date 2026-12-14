@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import { checkerCal } from '../config/art';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Checker from '../components/Checker.astro';
+import Ticks from '../components/Ticks.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+import { sources } from '../config/site';
+const rules = [
+  'Every Virginia LLC pays the SCC a <strong>$50 annual registration fee</strong>.',
+  'It is due by the <strong>last day of the month the LLC was formed</strong>, every year after formation.',
+  'Pay late and the SCC adds a <strong>$25 penalty</strong>.',
+  'Still unpaid on the <strong>last day of the third month after the due date</strong>? The LLC is automatically canceled.',
+  'A canceled LLC can usually be <strong>reinstated within five years</strong>: $100 plus the unpaid fees.',
+];
+---
+<Base title="Virginia LLC Good Standing Checker | Harvey Alternatives" description="Pick the month your Virginia LLC was formed and see your next $50 annual registration fee due date and the automatic cancellation date. Free tool, rules from the SCC.">
+  <PageHero title="Virginia LLC Good Standing Checker" lede="One question. Two dates you should never miss.">
+    <div slot="aside" class="svc-art"><Image src={checkerCal} alt="" widths={[500, 900]} sizes="(max-width: 860px) 80vw, 28rem" loading="eager" /></div>
+  </PageHero>
+  <section class="section">
+    <div class="wrap gsc">
+      <Checker />
+    </div>
+  </section>
+  <section class="section paper">
+    <div class="wrap gsc-rules">
+      <div class="gsc-rules__head">
+        <h2>The rule, in five lines</h2>
+        <p class="soft">Straight from the Virginia State Corporation Commission.</p>
+        <ul class="gsc-links">
+          <li><a class="more" href={sources.sccFees} rel="noopener">SCC: annual registration fees <Icon name="ph:arrow-up-right-bold" /></a></li>
+          <li><a class="more" href={sources.sccReinstate} rel="noopener">SCC: reinstatements <Icon name="ph:arrow-up-right-bold" /></a></li>
+          <li><a class="more" href={sources.sccCis} rel="noopener">Look up your business on the SCC system <Icon name="ph:arrow-up-right-bold" /></a></li>
+        </ul>
+      </div>
+      <div class="gsc-rules__list">
+        <Ticks items={rules} />
+        <Disclaimer />
+      </div>
+    </div>
+  </section>
+  <CtaBand title="Behind on your fee?" text="Do not panic and do not ignore it. Cory will look up your status with you and help you catch up." service="compliance-good-standing" />
+</Base>
+<style>
+  .gsc { max-width: 58rem; }
+  .gsc-rules { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .gsc-rules__head { display: grid; gap: 1rem; }
+  .gsc-links { display: grid; margin-top: 0.5rem; }
+  .gsc-rules__list { display: grid; gap: 2rem; font-size: var(--step-1); line-height: 1.4; }
+  .gsc-rules__list :global(.disclaimer) { font-size: var(--step--1); }
+  @media (max-width: 860px) { .gsc-rules { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,65 @@
+---
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+import { site, flags } from '../config/site';
+---
+<Base title="Contact Cory Harvey | Harvey Alternatives, Richmond VA" description="Call, email or message Cory Harvey. Business compliance support, mobile notary and fingerprinting in Richmond, Henrico and Hanover, Virginia.">
+  <section class="contact dark">
+    <div class="wrap contact__in">
+      <div class="contact__copy" data-enter>
+        <h1 style="--i:0">Talk to Cory</h1>
+        <p class="lede" style="--i:1">The fastest way is a phone call. He answers it himself.</p>
+        <a class="contact__phone num" style="--i:2" href={site.phone.href}><Icon name="ph:phone-fill" />{site.phone.display}</a>
+        <div class="btn-row" style="--i:3">
+          <a class="btn" href={site.phone.href}><Icon name="ph:phone-fill" />Call Now</a>
+          <a class="btn btn--ghost" href="/book/">Book Cory</a>
+        </div>
+        <dl class="contact__dl" style="--i:4">
+          <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+          {flags.showSecondPhone && <div><dt>Second line</dt><dd><a class="num" href={site.secondPhone.href}>{site.secondPhone.display}</a></dd></div>}
+          <div><dt>Service area</dt><dd>{site.serviceArea.join(', ')}. Cory comes to you.</dd></div>
+          {flags.showStreetAddress && <div><dt>Address</dt><dd>{site.streetAddress}, {site.city}, {site.region} {site.postalCode}</dd></div>}
+          <div><dt>Hours</dt><dd>{site.hours}</dd></div>
+        </dl>
+      </div>
+      <form class="contact__form" name="contact" method="POST" action="/thanks/?for=message" data-netlify="true" netlify-honeypot="company">
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="visually-hidden"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off" /></label></p>
+        <h2>Send a message</h2>
+        <div class="field">
+          <label for="c-name">Your name</label>
+          <input id="c-name" type="text" name="name" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="c-phone">Phone number</label>
+          <input id="c-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" required />
+        </div>
+        <div class="field">
+          <label for="c-msg">What do you need help with?</label>
+          <textarea id="c-msg" name="message" required></textarea>
+        </div>
+        <button class="btn btn--royal btn--block" type="submit">Send Message</button>
+        <Disclaimer />
+      </form>
+    </div>
+  </section>
+</Base>
+<style>
+  .contact { background: var(--navy-900); min-height: calc(100svh - var(--header-h)); padding-block: clamp(2.5rem, 6vw, 5.5rem) var(--section); }
+  .contact__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .contact__copy { display: grid; gap: 1.5rem; justify-items: start; }
+  .contact h1 { font-size: var(--step-3); }
+  .contact__phone { display: inline-flex; align-items: center; gap: 0.75rem; font-family: var(--font-display); font-weight: 600; font-size: clamp(2.1rem, 1.4rem + 3vw, 3.4rem); line-height: 1.1; min-height: 3rem; color: var(--white) !important; text-decoration: none; white-space: nowrap; }
+  .contact__phone :global(svg) { width: 0.8em; height: 0.8em; color: var(--brass); }
+  .contact__dl { margin: 1rem 0 0; display: grid; gap: 0; width: 100%; border-top: 1px solid var(--line-dark); }
+  .contact__dl div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding-block: 0.9rem; border-bottom: 1px solid var(--line-dark); }
+  .contact__dl dt { color: var(--on-dark-soft); font-weight: 700; }
+  .contact__dl dd { margin: 0; overflow-wrap: anywhere; }
+  .contact__form { background: var(--white); color: var(--ink); border-radius: var(--radius-lg); padding: clamp(1.5rem, 3vw, 2.5rem); }
+  .contact__form h2 { font-size: var(--step-2); margin-bottom: 1.5rem; }
+  .contact__form :global(.disclaimer) { margin-top: 1.25rem; background: var(--paper); color: var(--ink-soft); border-color: var(--line); }
+  .contact__form :global(.disclaimer svg) { color: var(--brass-ink); }
+  .contact__form :focus-visible { outline-color: var(--royal); }
+  @media (max-width: 860px) { .contact__in { grid-template-columns: 1fr; } .contact__dl div { grid-template-columns: 1fr; gap: 0.1rem; } }
+</style>

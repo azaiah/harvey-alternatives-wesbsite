@@ -1,0 +1,36 @@
+---
+// HA shield logo (December 2026): white (on dark) or navy (on light) HA monogram in a thin brass shield.
+// Vector redraw of the approved Gemini concept; masters are in ../02 Photos/selected/brand/logo-2026/.
+const { onDark = true } = Astro.props;
+const ink = onDark ? '#ffffff' : '#0b1f3a';
+---
+<span class="logo">
+  <svg class="logo__mark" viewBox="640 440 768 892" aria-hidden="true">
+    <path d="M1024 462Q860 540 669.5 556L669.5 960C669.5 1130 860 1230 1024 1308C1187 1230 1377.5 1130 1377.5 960L1377.5 556Q1187 540 1024 462Z" fill="none" stroke="#d1a954" stroke-width="30" />
+    <path fill={ink} d="M781 698h46v137h146V698h45v321h-45V877H827v142h-46z" />
+    <path fill={ink} fill-rule="evenodd" d="M1109 698h46l132 321h-49l-37-90h-138l-37 90h-49zM1132 760l-52.5 128h105z" />
+  </svg>
+  <span class="logo__text">
+    <span class="logo__name">Harvey Alternatives</span>
+    <span class="logo__sub">Administrative &amp; Compliance Support</span>
+  </span>
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 0.75rem; color: inherit; }
+  .logo__mark { height: 3.1rem; width: auto; flex: none; }
+  .logo__text { display: grid; gap: 0.2rem; line-height: 1.05; }
+  .logo__name { font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; letter-spacing: -0.01em; white-space: nowrap; }
+  .logo__sub { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass); white-space: nowrap; }
+  @media (max-width: 400px) {
+    .logo { gap: 0.55rem; }
+    .logo__mark { height: 2.6rem; }
+    .logo__name { font-size: 1.15rem; }
+    /* the tagline in caps is unreadable this small; the name and mark carry the brand */
+    .logo__sub { display: none; }
+  }
+  @media (max-width: 350px) {
+    .logo { gap: 0.45rem; }
+    .logo__mark { height: 2.3rem; }
+    .logo__name { font-size: 1rem; }
+  }
+</style>

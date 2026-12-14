@@ -1,0 +1,45 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { sources } from '../../config/site';
+---
+<Guide slug="virginia-llc-canceled-what-now" description="Why the Virginia SCC cancels an LLC, how to check your status, and the three steps to reinstate: check, catch up, stay current. General information, not advice." service="compliance-good-standing" ctaTitle="Canceled or behind? Catch up with Cory.">
+  <p>Finding out your LLC was canceled feels worse than it usually is. Do not panic, and do not ignore it. Fix it in three steps.</p>
+
+  <h2>Why it happens</h2>
+  <p>Every Virginia LLC pays the State Corporation Commission (SCC) a $50 annual registration fee. It is due by the last day of the month the LLC was formed. If it is paid late, the SCC adds a $25 penalty. If it is still unpaid on the last day of the third month after the due date, the SCC cancels the LLC automatically.</p>
+  <p>Example: an LLC formed in April owes its fee by the end of April each year. Unpaid by the end of July, it is canceled.</p>
+  <p>The most common reasons are simple ones: the notice went to an old address, or to a registered agent who is no longer involved.</p>
+
+  <h2>Step 1: Check</h2>
+  <ul>
+    <li>Look up your business on the SCC’s Clerk’s Information System (CIS). It is free.</li>
+    <li>Note the status, the date it changed, and the registered agent and address on file.</li>
+    <li>Not sure of your dates? <a href="/good-standing-checker/">Use the Good Standing Checker.</a></li>
+  </ul>
+
+  <h2>Step 2: Catch up</h2>
+  <ul>
+    <li>The SCC allows a canceled business to be reinstated during a five-year period. After five years, the Clerk’s Office can no longer reinstate it.</li>
+    <li>Reinstatement for an LLC is listed by the SCC at $100 plus the unpaid fees and penalties.</li>
+    <li>It can be filed online through CIS, or you can request a packet from the SCC.</li>
+    <li>Update the registered agent and addresses at the same time, so the next notice reaches you.</li>
+  </ul>
+
+  <h2>Step 3: Stay current</h2>
+  <ul>
+    <li>Put the fee date on a calendar with a reminder a month ahead.</li>
+    <li>Keep one folder with your articles, EIN letter, operating agreement and licenses.</li>
+    <li>Tell the SCC whenever your registered agent or office address changes.</li>
+  </ul>
+
+  <h2>One thing to know</h2>
+  <p>While an LLC is canceled, it is not in good standing with the Commonwealth. What that means for contracts you signed, your bank, or your personal exposure during that time depends on your situation, and that is a question for a licensed professional, not for this guide.</p>
+
+  <h2>Where this comes from</h2>
+  <ul>
+    <li><a href={sources.sccFees} rel="noopener">SCC: Annual registration fees</a></li>
+    <li><a href={sources.sccReinstate} rel="noopener">SCC: Reinstatements</a></li>
+    <li><a href={sources.sccLlcForms} rel="noopener">SCC: Virginia LLC forms and fees</a></li>
+  </ul>
+  <p>Checked {sources.verifiedOn}. Fees and rules can change. Confirm on the SCC site before you pay.</p>
+</Guide>

@@ -1,0 +1,269 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource/instrument-serif/400-italic.css';
+import '../styles/global.css';
+import { Icon } from 'astro-icon/components';
+import Logo from '../components/Logo.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+import { site, flags } from '../config/site';
+import { services } from '../config/services';
+
+interface Props {
+  title: string;
+  description: string;
+  hideBookBar?: boolean;
+  noindex?: boolean;
+}
+const { title, description, hideBookBar = false, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/services/', label: 'Services' },
+  { href: '/good-standing-checker/', label: 'Good Standing Checker' },
+  { href: '/meet-cory/', label: 'Meet Cory' },
+  { href: '/guides/', label: 'Guides' },
+  { href: '/contact/', label: 'Contact' },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.name,
+  description: `${site.descriptor}, mobile notary and fingerprinting in Richmond, Virginia.`,
+  url: site.url,
+  telephone: '+1-804-263-2194',
+  email: site.email,
+  founder: { '@type': 'Person', name: site.owner },
+  address: {
+    '@type': 'PostalAddress',
+    ...(flags.showStreetAddress ? { streetAddress: site.streetAddress, postalCode: site.postalCode } : {}),
+    addressLocality: site.city,
+    addressRegion: site.region,
+    addressCountry: 'US',
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Richmond, Virginia' },
+    { '@type': 'AdministrativeArea', name: 'Henrico County, Virginia' },
+    { '@type': 'AdministrativeArea', name: 'Hanover County, Virginia' },
+  ],
+  sameAs: [site.facebook, site.linkedin],
+  slogan: site.tagline,
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0b1f3a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/share.jpg', site.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body class:list={[{ 'has-bar': true }]}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap site-header__in">
+        <a href="/" class="site-header__logo" aria-label={`${site.shortName} home`}><Logo /></a>
+        <nav class="site-nav" aria-label="Main" id="site-nav">
+          <ul>
+            {nav.map((n) => (
+              <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+          <div class="site-nav__cta">
+            <a class="btn btn--ghost" href={site.phone.href}><Icon name="ph:phone-fill" />Call Now</a>
+            <a class="btn" href="/book/">Book Cory</a>
+          </div>
+        </nav>
+        <div class="site-header__actions">
+          <a class="site-header__call" href={site.phone.href} aria-label={`Call ${site.phone.display}`}><Icon name="ph:phone-fill" /><span class="num">{site.phone.display}</span></a>
+          <a class="btn site-header__book" href="/book/">Book Cory</a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span class="visually-hidden">Menu</span>
+            <Icon name="ph:list-bold" class="menu-btn__open" /><Icon name="ph:x-bold" class="menu-btn__close" />
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="site-footer dark">
+      <div class="wrap">
+        <div class="site-footer__top">
+          <div class="site-footer__brand">
+            <Logo />
+            <p class="site-footer__slogan">{site.slogan}</p>
+            <p class="soft">{site.tagline}.</p>
+          </div>
+          <div>
+            <h2 class="site-footer__h">Services</h2>
+            <ul class="site-footer__list">
+              {services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}
+            </ul>
+          </div>
+          <div>
+            <h2 class="site-footer__h">Site</h2>
+            <ul class="site-footer__list">
+              <li><a href="/good-standing-checker/">Good Standing Checker</a></li>
+              <li><a href="/meet-cory/">Meet Cory</a></li>
+              <li><a href="/guides/">Guides</a></li>
+              <li><a href="/book/">Book Cory</a></li>
+              <li><a href="/contact/">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="site-footer__h">Reach Cory</h2>
+            <ul class="site-footer__list">
+              <li><a class="num" href={site.phone.href}>{site.phone.display}</a></li>
+              {flags.showSecondPhone && <li><a class="num" href={site.secondPhone.href}>{site.secondPhone.display}</a></li>}
+              <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+              <li class="soft">{flags.showStreetAddress && <>{site.streetAddress}, </>}{site.city}, {site.region}</li>
+              <li class="soft">Serving {site.serviceArea.join(', ')}</li>
+            </ul>
+          </div>
+        </div>
+        <Disclaimer />
+        <p class="site-footer__fine soft">
+          © {new Date().getFullYear()} {site.name}. General information on this site comes from public agency sources and is not advice.
+          <a href={site.facebook} rel="noopener">Facebook</a> · <a href={site.linkedin} rel="noopener">LinkedIn</a>
+        </p>
+      </div>
+    </footer>
+
+    <div class="callbar" data-callbar>
+      <a class="btn btn--ghost" href={site.phone.href}><Icon name="ph:phone-fill" />Call Now</a>
+      {!hideBookBar && <a class="btn" href="/book/">Book Cory</a>}
+    </div>
+
+    <script>
+      const root = document.documentElement;
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-ready')));
+
+      // mobile menu
+      const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+      btn?.addEventListener('click', () => {
+        const open = root.classList.toggle('menu-open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && root.classList.contains('menu-open')) {
+          root.classList.remove('menu-open');
+          btn?.setAttribute('aria-expanded', 'false');
+          btn?.focus();
+        }
+      });
+
+      // scroll-triggered pieces: add .is-in once, when the element is properly on screen
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-in');
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { threshold: 0.35 }
+      );
+      document.querySelectorAll('[data-ticks], [data-inview]').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .site-header {
+    position: sticky; top: 0; z-index: 50; height: var(--header-h);
+    background: var(--navy-900); color: var(--on-dark);
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .site-header__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .site-header__logo { color: inherit; text-decoration: none; display: flex; flex: none; min-height: 3rem; align-items: center; }
+  .site-nav ul { display: flex; gap: clamp(1rem, 2vw, 2rem); }
+  .site-nav a:not(.btn) {
+    color: var(--on-dark); text-decoration: none; font-weight: 600; font-size: 1rem; white-space: nowrap;
+    display: inline-flex; align-items: center; min-height: 3rem; position: relative;
+  }
+  .site-nav a:not(.btn)::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0.5rem; height: 2px; background: var(--brass);
+    transform: scaleX(0); transform-origin: 0 50%; transition: transform 220ms var(--ease-out);
+  }
+  .site-nav a[aria-current='page']::after { transform: scaleX(1); }
+  @media (hover: hover) and (pointer: fine) { .site-nav a:not(.btn):hover::after { transform: scaleX(1); } }
+  .site-nav__cta { display: none; }
+  .site-header__actions { display: flex; align-items: center; gap: 1.25rem; }
+  .site-header__call { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--on-dark); text-decoration: none; font-weight: 700; min-height: 3rem; white-space: nowrap; }
+  .site-header__call svg { width: 1.2rem; height: 1.2rem; flex: none; color: var(--brass); }
+  .site-header__book { min-height: 3rem; padding-inline: 1.25rem; font-size: 1rem; }
+  .menu-btn { display: none; width: 3rem; height: 3rem; place-items: center; background: none; border: 2px solid var(--line-dark); border-radius: var(--radius); color: var(--on-dark); cursor: pointer; }
+  .menu-btn svg { width: 1.5rem; height: 1.5rem; }
+  .menu-btn__close { display: none; }
+
+  @media (max-width: 1320px) {
+    .site-header__call span { display: none; }
+    .site-header__call { width: 3rem; justify-content: center; border: 2px solid var(--line-dark); border-radius: var(--radius); }
+  }
+  @media (max-width: 1180px) {
+    .site-header__in { gap: 0.5rem; }
+    .menu-btn { display: grid; flex: none; }
+    .site-header__call, .site-header__book { display: none; }
+    .site-nav {
+      position: fixed; inset: var(--header-h) 0 0 0; background: var(--navy-900);
+      padding: 1.5rem var(--gutter) 2rem; overflow-y: auto;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
+      visibility: hidden; opacity: 0; transform: translateY(-8px);
+      transition: opacity 200ms var(--ease-out), transform 240ms var(--ease-out), visibility 0s linear 240ms;
+    }
+    .menu-open .site-nav { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+    .menu-open body { overflow: hidden; }
+    .site-nav ul { flex-direction: column; gap: 0; }
+    .site-nav li { border-bottom: 1px solid var(--line-dark); }
+    .site-nav a:not(.btn) { font-family: var(--font-display); font-size: 1.75rem; min-height: 4rem; width: 100%; }
+    .site-nav a:not(.btn)::after { display: none; }
+    .site-nav__cta { display: grid; gap: 0.75rem; }
+    .menu-open .menu-btn__open { display: none; }
+    .menu-open .menu-btn__close { display: block; }
+    .menu-open .callbar { display: none; }
+  }
+
+  .site-footer { padding-block: clamp(3.5rem, 7vw, 5.5rem) 2rem; background: var(--navy-950); }
+  .site-footer__top { display: grid; gap: 2.5rem; grid-template-columns: 1.4fr 1.2fr 1fr 1.2fr; margin-bottom: 3rem; }
+  .site-footer__slogan { font-family: var(--font-accent); font-style: italic; font-size: var(--step-2); color: var(--brass); margin-top: 1.25rem; }
+  .site-footer__h { font: 700 0.95rem/1.2 var(--font-body); letter-spacing: 0.02em; color: var(--on-dark-soft); margin-bottom: 0.75rem; }
+  .site-footer__list { display: grid; }
+  .site-footer__list a { color: var(--on-dark) !important; text-decoration: none; display: inline-flex; align-items: center; min-height: 3rem; }
+  .site-footer__list li.soft { padding-block: 0.35rem; font-size: 1rem; }
+  @media (hover: hover) and (pointer: fine) { .site-footer__list a:hover { text-decoration: underline; text-decoration-color: var(--brass); } }
+  .site-footer__fine { font-size: var(--step--1); margin-top: 1.5rem; }
+  .site-footer__fine a { display: inline-block; padding-block: 0.75rem; }
+  @media (max-width: 900px) { .site-footer__top { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .site-footer__top { grid-template-columns: 1fr; gap: 2rem; } }
+
+  /* sticky action bar on phones */
+  .callbar { display: none; }
+  @media (max-width: 760px) {
+    .callbar {
+      position: fixed; inset: auto 0 0 0; z-index: 40;
+      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.6rem;
+      padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom));
+      background: var(--navy-900); border-top: 1px solid var(--line-dark);
+    }
+    .callbar .btn { min-width: 0; min-height: 3.25rem; padding-inline: 0.75rem; }
+    .callbar .btn:not(.btn--ghost) { padding: 0.3rem 0.35rem 0.3rem 1rem; justify-content: space-between; }
+    .callbar .btn::after { width: 2.4rem; height: 2.4rem; }
+    body.has-bar { padding-bottom: calc(4.6rem + env(safe-area-inset-bottom)); }
+  }
+</style>

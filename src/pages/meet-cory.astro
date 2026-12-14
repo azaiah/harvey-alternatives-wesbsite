@@ -1,0 +1,113 @@
+---
+import { Picture } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import Ticks from '../components/Ticks.astro';
+import Seal from '../components/Seal.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+import { site, flags } from '../config/site';
+import corySmile from '../assets/cory/cory-smile.png';
+const does = [
+  'Organizes your business records',
+  'Helps you complete and submit the filings <em>you</em> choose',
+  'Tracks your compliance dates and reminds you',
+  'Notarizes signatures, in person, where you are',
+  'Rolls FD-258 fingerprint cards',
+  'Teaches what he knows in plain words',
+];
+const doesNot = [
+  'Tell you which entity, form or document to choose',
+  'Write contracts, wills or trusts',
+  'Give tax advice or prepare tax returns',
+  'Speak for you before any court or agency',
+  'Promise how a state or federal agency will decide',
+];
+---
+<Base title="Meet Cory Harvey | Harvey Alternatives, Richmond VA" description="Cory A. Harvey is a Richmond native, a commissioned Virginia notary and the founder of Harvey Alternatives. His story, his values, and what he does and does not do.">
+  <section class="mc-hero dark">
+    <div class="wrap mc-hero__in">
+      <div class="mc-hero__copy" data-enter>
+        <h1 style="--i:0">Meet Cory Harvey</h1>
+        <p class="lede" style="--i:1">Richmond born and raised. Founder of Harvey Alternatives. The person who answers the phone and the person who shows up.</p>
+        <div class="btn-row" style="--i:2">
+          <a class="btn" href="/book/">Book Cory</a>
+          <a class="btn btn--ghost" href={site.phone.href}><Icon name="ph:phone-fill" />Call Now</a>
+        </div>
+      </div>
+      <div class="mc-hero__photo" data-enter>
+        <Picture style="--i:1" src={corySmile} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200, 1648]} sizes="(max-width: 860px) 92vw, 46vw" alt="Cory Harvey smiling in a navy jacket and white shirt" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap mc-story">
+      <h2>From Richmond, for Richmond</h2>
+      <div class="mc-story__body">
+        <p class="lede">Cory has lived his whole life in this city. He knows what it takes to start over here, because he has done it.</p>
+        <p>Harvey Alternatives grew out of a hard season in his own life. Rebuilding taught him how much depends on small, unglamorous things: the right form, filed on time; a signature properly witnessed; a folder where every paper has a place. He also saw how many good people lose a business not because the idea failed, but because a deadline slipped past unnoticed.</p>
+        <p>So he built a service around exactly that. With support from the Sky’s the Limit program, where he was featured as an entrepreneur, and about six years as a commissioned Virginia notary public, Cory now helps small business owners across Richmond, Henrico and Hanover stay organized, compliant and in good standing.</p>
+        <p>He works the way he would want to be treated: he comes to you, he explains things plainly, he tells you the price first, and he tells you honestly when something is outside his role.</p>
+      </div>
+    </div>
+  </section>
+
+  {flags.faith !== 'none' && (
+    <section class="section mc-faith dark">
+      <div class="wrap mc-faith__in">
+        <div class="mc-faith__seal"><Seal label="Integrity · Service" /></div>
+        <div class="mc-faith__copy">
+          <h2>Service is the point</h2>
+          <blockquote>
+            <p>“A client is not just a client. Business is also a ministry.”</p>
+          </blockquote>
+          <p class="soft measure">Cory’s faith shapes how he works: patiently, honestly, and with care for the person in front of him. Everyone is welcome, and everyone gets the same respect. People over profits, quality over quantity.</p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section paper">
+    <div class="wrap">
+      <h2 class="mc-h">What Cory does, and what he does not</h2>
+      <div class="mc-lists">
+        <div>
+          <h3>He does</h3>
+          <Ticks items={does} />
+        </div>
+        <div>
+          <h3>He does not</h3>
+          <Ticks items={doesNot} no />
+        </div>
+      </div>
+      <div class="mc-disc"><Disclaimer /></div>
+    </div>
+  </section>
+
+  <CtaBand title="Put a face to the name." text="Book a short first conversation. No pressure, no jargon." />
+</Base>
+<style>
+  .mc-hero { background: var(--navy-900); overflow: hidden; }
+  .mc-hero__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; }
+  .mc-hero__copy { display: grid; gap: 1.5rem; justify-items: start; padding-block: clamp(3rem, 8vw, 7rem); align-self: center; }
+  .mc-hero__photo :global(img) { width: 100%; mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%); }
+  .mc-story { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .mc-story__body { display: grid; gap: 1.25rem; max-width: 62ch; }
+  .mc-story__body p { margin: 0; }
+  .mc-story__body :global(.lede) { max-width: none; color: var(--ink); }
+  .mc-faith__in { display: grid; grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .mc-faith__copy { display: grid; gap: 1.5rem; }
+  .mc-faith blockquote { margin: 0; }
+  .mc-faith blockquote p { font-family: var(--font-display); font-size: var(--step-3); line-height: 1.15; color: var(--brass-bright); max-width: 20ch; }
+  .mc-h { max-width: 20ch; }
+  .mc-lists { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); margin-top: 2.5rem; }
+  .mc-lists h3 { margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--ink); }
+  .mc-disc { margin-top: 2.5rem; max-width: 46rem; }
+  @media (max-width: 860px) {
+    .mc-hero__in, .mc-story, .mc-faith__in, .mc-lists { grid-template-columns: 1fr; }
+    .mc-hero__copy { padding-block: 2.5rem 0.5rem; }
+    .mc-faith__seal { max-width: 10rem; }
+    .mc-faith__seal :global(.seal) { margin-inline: 0; }
+  }
+</style>

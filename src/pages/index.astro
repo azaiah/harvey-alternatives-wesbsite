@@ -1,0 +1,273 @@
+---
+import { Picture, Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import Checker from '../components/Checker.astro';
+import PaperStack from '../components/PaperStack.astro';
+import Seal from '../components/Seal.astro';
+import Ticks from '../components/Ticks.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, flags } from '../config/site';
+import { services } from '../config/services';
+import { guides } from '../config/guides';
+import coryHero from '../assets/cory/cory-hero.png';
+import { serviceArt, desk } from '../config/art';
+import skyline from '../assets/brand/richmond-skyline-duotone.jpg';
+
+const trust = [
+  '<strong>Commissioned Virginia notary public</strong> for about six years',
+  '<strong>BBB rating: A</strong>',
+  '<strong>Sky’s the Limit</strong> featured entrepreneur',
+  '<strong>Born and raised in Richmond.</strong> Serves Richmond, Henrico and Hanover in person',
+  '<strong>Tells you what he does not do</strong> before you spend a dollar',
+];
+---
+<Base
+  title="Harvey Alternatives | Business Compliance Support and Mobile Notary in Richmond, VA"
+  description="Cory Harvey keeps Richmond small businesses organized and in good standing. Compliance support, mobile notary and fingerprinting in Richmond, Henrico and Hanover. Book Cory today."
+>
+  <section class="hero dark">
+    <Image class="hero__sky" src={skyline} alt="" widths={[900, 1600, 2064]} sizes="100vw" loading="eager" />
+    <div class="wrap hero__in">
+      <div class="hero__copy" data-enter>
+        <p class="eyebrow" style="--i:0">Richmond · Henrico · Hanover</p>
+        <h1 style="--i:0">Your Richmond business, organized and <em>in good standing.</em></h1>
+        <p class="hero__sub" style="--i:1">Cory Harvey handles the filings, the deadlines and the notary stamp for small businesses in Richmond, Henrico and Hanover.</p>
+        <div class="btn-row" style="--i:2">
+          <a class="btn" href="/book/">Book Cory</a>
+          <a class="btn btn--ghost" href={site.phone.href}><Icon name="ph:phone-fill" />Call Now</a>
+        </div>
+        <p class="hero__slogan" style="--i:3">{site.slogan}</p>
+      </div>
+      <div class="hero__photo" data-enter>
+        <Picture style="--i:1" src={coryHero} formats={["avif"]} fallbackFormat="webp" widths={[480, 800, 1100, 1424]} sizes="(max-width: 860px) 92vw, 46vw" alt="Cory Harvey in a navy suit, hand resting at his chin" loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+    <div class="wrap hero__strip-wrap">
+      <a class="hero__strip" href="/good-standing-checker/">
+        <span class="hero__tag">Free tool</span>
+        <span class="hero__strip-text">Virginia LLC fee due soon?</span>
+        <strong>Check My Due Date</strong>
+        <span class="hero__chip" aria-hidden="true"><Icon name="ph:arrow-up-right-bold" /></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section paper services">
+    <div class="wrap services__in">
+      <div class="services__head">
+        <p class="eyebrow">Services</p>
+        <h2>What Cory takes <em>off your desk</em></h2>
+        <p class="lede">Loose ends, squared away. Pick what you need and book it in three taps.</p>
+        <PaperStack />
+      </div>
+      <ul class="tiles">
+        {services.map((s) => (
+          <li>
+            <a class="tile" href={`/services/${s.slug}/`}>
+              <span class="tile__art"><Image src={serviceArt[s.slug].src} alt="" widths={[400, 700]} sizes="(max-width: 560px) 90vw, (max-width: 1180px) 45vw, 26rem" loading="lazy" /></span>
+              <span class="tile__body">
+                <span class="tile__name">{s.name}</span>
+                <span class="tile__line">{s.line}</span>
+              </span>
+              <span class="tile__go" aria-hidden="true"><Icon name="ph:arrow-up-right-bold" /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section teaser dark">
+    <div class="wrap teaser__in">
+      <div class="teaser__head">
+        <p class="eyebrow">Good Standing Checker</p>
+        <h2>Is your Virginia LLC still <em>in good standing?</em></h2>
+        <p class="lede">Every Virginia LLC owes the state $50 a year. Miss it for three months and the SCC cancels the company. Pick your month and see your dates.</p>
+        <a class="more" href="/good-standing-checker/">Open the full checker <Icon name="ph:arrow-right-bold" /></a>
+      </div>
+      <div class="teaser__tool">
+        <Checker compact onDark />
+      </div>
+    </div>
+  </section>
+
+  <section class="section meet">
+    <div class="wrap meet__in">
+      <div class="meet__photo">
+        <Image src={desk} alt="A tidy navy desk with a brass notary embosser, pen and folders by a window over Richmond" widths={[600, 1000, 1400]} sizes="(max-width: 860px) 92vw, 46vw" loading="lazy" />
+      </div>
+      <div class="meet__copy">
+        <p class="eyebrow">Meet Cory</p>
+        <h2>The person who <em>actually shows up</em></h2>
+        <p class="lede">Cory Harvey: Richmond born and raised, and a commissioned Virginia notary.</p>
+        <p>Cory started Harvey Alternatives to give working people and small business owners a steady hand with the paperwork that keeps a business alive. He explains things in plain words, tells you where his role stops, and treats every client like a neighbor, because most of them are.</p>
+        {flags.faith !== 'none' && (
+          <blockquote class="meet__quote">
+            <p>“A client is not just a client. Business is also a ministry.”</p>
+            <footer>Cory Harvey</footer>
+          </blockquote>
+        )}
+        <a class="more" href="/meet-cory/">Read Cory’s story <Icon name="ph:arrow-right-bold" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section trust dark">
+    <div class="wrap trust__in">
+      <div class="trust__seal"><Seal /></div>
+      <div class="trust__copy">
+        <p class="eyebrow">Why Cory</p>
+        <h2>Why you can trust him <em>with the details</em></h2>
+        <Ticks items={trust} />
+        {flags.reviewUrl && <a class="more" href={flags.reviewUrl} rel="noopener">Worked with Cory? Leave a review <Icon name="ph:arrow-right-bold" /></a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section guides">
+    <div class="wrap guides__in">
+      <div class="guides__head">
+        <p class="eyebrow">Guides</p>
+        <h2>Plain-English <em>guides</em></h2>
+        <p class="lede">Straight answers to the questions Cory hears every week.</p>
+        <a class="more" href="/guides/">All guides <Icon name="ph:arrow-right-bold" /></a>
+      </div>
+      <ol class="guide-list">
+        {guides.map((g) => (
+          <li>
+            <a href={`/guides/${g.slug}/`}>
+              <span class="guide-list__title">{g.title}</span>
+              <span class="guide-list__answer">{g.answer}</span>
+              <span class="guide-list__meta num">{g.minutes} min read <Icon name="ph:arrow-right-bold" /></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand title="Ready to get it handled?" text="Book a time that suits you, or call and talk to Cory himself. Evenings are available." disclaimer />
+</Base>
+
+<style>
+  /* hero */
+  .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--navy-900); display: grid; grid-template-rows: minmax(0, 1fr) auto; height: clamp(38rem, calc(100svh - var(--header-h)), 54rem); }
+  .hero__sky { position: absolute; inset: auto 0 0 0; width: 100%; height: 46%; object-fit: cover; object-position: 50% 45%; opacity: 0.5; z-index: -1; mask-image: linear-gradient(to top, #000 55%, transparent); }
+  .hero__in { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: clamp(1rem, 3vw, 3rem); align-items: end; min-height: 0; }
+  .hero__copy { align-self: center; padding-block: clamp(2.5rem, 6vw, 5rem); display: grid; gap: 1.6rem; justify-items: start; }
+  .hero h1 { font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.1rem); max-width: 15ch; }
+  .hero__sub { font-size: var(--step-1); line-height: 1.45; color: var(--on-dark-soft); max-width: 31ch; }
+  .hero__slogan { font-family: var(--font-accent); font-style: italic; font-size: var(--step-2); color: var(--brass); letter-spacing: 0.02em; }
+  .hero__photo { align-self: end; min-height: 0; height: 100%; display: flex; align-items: flex-end; }
+  .hero__photo :global(picture) { display: block; width: 100%; }
+  .hero__photo :global(img) { width: 100%; max-height: calc(clamp(38rem, calc(100svh - var(--header-h)), 54rem) - 5.5rem); object-fit: contain; object-position: 50% 100%; mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.35) 14%, #000 40%, #000 92%, transparent 100%), linear-gradient(to top, transparent 0%, #000 16%);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .hero__strip-wrap { padding-bottom: 1.25rem; }
+  .hero__strip {
+    display: flex; align-items: center; gap: 1rem; min-height: 3.75rem; padding: 0.45rem 0.5rem 0.45rem 0.55rem;
+    border-radius: 999px; background: rgb(8 25 49 / 0.55); border: 1px solid rgb(255 255 255 / 0.14);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 20px 40px -24px rgb(0 0 0 / 0.8);
+    backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    color: var(--on-dark) !important; text-decoration: none; font-size: var(--step-0);
+    transition: border-color 200ms ease, background-color 200ms ease;
+  }
+  .hero__tag { flex: none; padding: 0.5rem 0.85rem; border-radius: 999px; background: rgb(209 169 84 / 0.14); color: var(--brass-bright); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.02em; }
+  .hero__strip-text { color: var(--on-dark-soft); }
+  .hero__strip strong { margin-left: auto; font-weight: 600; color: var(--white); white-space: nowrap; }
+  .hero__chip { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: linear-gradient(180deg, #ebcb86, #c99a3e); color: var(--navy-900); transition: transform 220ms var(--ease-out); }
+  .hero__chip :global(svg) { width: 1.1rem; height: 1.1rem; }
+  @media (max-width: 380px) { .hero__tag { display: none; } .hero__strip { padding-left: 1.25rem; } }
+  @media (hover: hover) and (pointer: fine) { .hero__strip:hover { border-color: rgb(209 169 84 / 0.5); background: rgb(8 25 49 / 0.7); } .hero__strip:hover .hero__chip { transform: rotate(45deg); } }
+  @media (max-width: 860px) {
+    .hero { height: auto; }
+    .hero__in { grid-template-columns: 1fr; gap: 0; }
+    .hero__copy { padding-block: 2.25rem 1.5rem; gap: 1.25rem; }
+    .hero__photo { height: auto; }
+    .hero__photo :global(img) { max-height: 21rem; }
+    .hero .btn-row { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); }
+    .hero__copy { min-width: 0; }
+    .hero__strip-text { display: none; }
+    .hero__sky { height: 40%; }
+  }
+
+  /* services */
+  .services__in { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .services__head { position: sticky; top: calc(var(--header-h) + 2rem); display: grid; gap: 1.25rem; }
+  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .tiles > li, .tile { min-width: 0; }
+  .tile {
+    position: relative; display: grid; grid-template-rows: auto 1fr; height: 100%; overflow: hidden;
+    background: var(--navy-800); color: var(--on-dark); border: 1px solid rgb(255 255 255 / 0.06); border-radius: 20px; text-decoration: none;
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 24px 48px -28px rgb(8 25 49 / 0.55);
+    transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), border-color 200ms ease;
+  }
+  .tile__art { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #0a1d36; }
+  .tile__art :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; transform: scale(1.02); transition: transform 500ms var(--ease-out);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+  .tile__body { display: grid; gap: 0.45rem; align-content: start; padding: 0.25rem 1.5rem 1.6rem; }
+  .tile__name { overflow-wrap: break-word; font-weight: 600; font-size: var(--step-1); letter-spacing: -0.025em; line-height: 1.15; padding-right: 3rem; }
+  .tile__line { color: var(--on-dark-soft); font-size: var(--step-0); line-height: 1.45; }
+  .tile__go { position: absolute; top: 1rem; right: 1rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%;
+    background: rgb(8 25 49 / 0.55); border: 1px solid rgb(255 255 255 / 0.16); color: var(--brass-bright); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    transition: transform 220ms var(--ease-out), background-color 200ms ease, color 200ms ease; }
+  .tile__go :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .tile:active { transform: scale(0.985); }
+  @media (hover: hover) and (pointer: fine) {
+    .tile:hover { transform: translateY(-2px); border-color: rgb(209 169 84 / 0.45); box-shadow: 0 1px 0 rgb(255 255 255 / 0.08) inset, 0 30px 60px -28px rgb(8 25 49 / 0.75); }
+    .tile:hover .tile__art :global(img) { transform: scale(1.06); }
+    .tile:hover .tile__go { transform: rotate(45deg); background: var(--brass); color: var(--navy-900); }
+  }
+  @media (max-width: 900px) {
+    .services__in { grid-template-columns: 1fr; }
+    .services__head { position: static; }
+    .services__head :global(.stack) { display: none; }
+  }
+  @media (max-width: 560px) { .tiles { grid-template-columns: 1fr; } }
+
+  /* checker teaser */
+  .teaser { background: var(--navy-700); }
+  .teaser__in { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .teaser__head { display: grid; gap: 1.25rem; justify-items: start; }
+  .teaser__tool { background: var(--navy-900); border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: clamp(1.1rem, 3vw, 2.5rem); min-width: 0; }
+  @media (max-width: 900px) { .teaser__in { grid-template-columns: 1fr; } }
+
+  /* meet */
+  .meet__in { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .meet__photo { position: relative; border-radius: 24px; overflow: hidden; box-shadow: 0 40px 80px -40px rgb(8 25 49 / 0.55); }
+  .meet__photo :global(img) { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; }
+  .meet__copy { display: grid; gap: 1.25rem; justify-items: start; }
+  .meet__copy p:not(.lede) { max-width: 58ch; }
+  .meet__quote { margin: 0.5rem 0; padding: 1.25rem 0; border-block: 1px solid var(--line); }
+  .meet__quote p { font-family: var(--font-accent); font-style: italic; font-size: var(--step-1); line-height: 1.3; max-width: 30ch; }
+  .meet__quote footer { margin-top: 0.5rem; font-size: var(--step--1); color: var(--ink-soft); font-weight: 700; }
+  @media (max-width: 860px) { .meet__in { grid-template-columns: 1fr; } }
+
+  /* trust */
+  .trust { background: var(--navy-900); }
+  .trust__in { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .trust__copy { display: grid; gap: 2rem; }
+  .trust__copy :global(.ticks) { font-size: var(--step-1); line-height: 1.35; gap: 1.1rem; }
+  .trust__copy :global(.ticks strong) { color: var(--white); }
+  .trust__copy :global(.ticks li) { color: var(--on-dark-soft); }
+  @media (max-width: 860px) { .trust__in { grid-template-columns: 1fr; } .trust__seal { max-width: 11rem; } .trust__seal :global(.seal) { margin-inline: 0; } }
+
+  /* guides */
+  .guides__in { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .guides__head { display: grid; gap: 1.25rem; justify-items: start; }
+  @media (max-width: 900px) { .guides__in { grid-template-columns: 1fr; } }
+</style>
+
+<style is:global>
+  .guide-list { border-top: 2px solid var(--ink); }
+  .guide-list li { border-bottom: 1px solid var(--line); }
+  .guide-list a { display: grid; gap: 0.35rem; padding: 1.5rem 0; color: var(--ink); text-decoration: none; }
+  .guide-list__title { font-family: var(--font-display); font-weight: 600; font-size: var(--step-2); line-height: 1.15; transition: color 160ms ease; }
+  .guide-list__answer { color: var(--ink-soft); }
+  .guide-list__meta { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: var(--step--1); color: var(--royal); margin-top: 0.35rem; }
+  .guide-list__meta svg { width: 1rem; height: 1rem; transition: transform 200ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    .guide-list a:hover .guide-list__title { color: var(--royal); }
+    .guide-list a:hover .guide-list__meta svg { transform: translateX(4px); }
+  }
+</style>

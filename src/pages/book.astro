@@ -1,0 +1,263 @@
+---
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+import { services } from '../config/services';
+import { site, booking } from '../config/site';
+const options = [...services.map((s) => ({ value: s.slug, label: s.short, icon: s.icon, address: !!s.needsAddress })), { value: 'not-sure', label: 'Not sure yet', icon: 'ph:chat-circle-dots', address: false }];
+const windows = [
+  { id: 'Morning', hours: '9 to 12' },
+  { id: 'Afternoon', hours: '12 to 5' },
+  { id: 'Evening', hours: '5 to 8' },
+];
+---
+<Base title="Book Cory | Harvey Alternatives, Richmond VA" description="Book Cory Harvey in three taps: pick a service, pick a time, leave your name and phone. Mobile notary, compliance support and fingerprinting in Richmond, Henrico and Hanover." hideBookBar>
+  <section class="book">
+    <div class="wrap book__wrap">
+      <h1>Book Cory</h1>
+      <ol class="book__progress" aria-label="Booking steps" data-progress>
+        <li class="is-on">Service</li><li>Time</li><li>Details</li>
+      </ol>
+
+      <form class="book__form" name="booking" method="POST" action="/thanks/?for=booking" data-netlify="true" netlify-honeypot="company" data-book novalidate>
+        <input type="hidden" name="form-name" value="booking" />
+        <p class="visually-hidden"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off" /></label></p>
+
+        <fieldset class="step is-active" data-step="1">
+          <legend tabindex="-1">What do you need?</legend>
+          <div class="pick">
+            {options.map((o) => (
+              <label class="pick__tile">
+                <input type="radio" name="service" value={o.label} data-slug={o.value} data-address={o.address ? '1' : '0'} required />
+                <Icon name={o.icon} />
+                <span>{o.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-step="2">
+          <legend tabindex="-1">When would you like?</legend>
+          {booking.schedulerUrl ? (
+            <div class="book__embed">
+              <iframe src={booking.schedulerUrl} title="Pick a time with Cory" loading="lazy"></iframe>
+              <button class="btn" type="button" data-next>I picked my time</button>
+            </div>
+          ) : (
+            <>
+              <p class="hint book__hint">Tap a time. Cory confirms the exact hour by call or text.</p>
+              <div class="slots" data-slots data-windows={JSON.stringify(windows)}></div>
+              <noscript>
+                <div class="field">
+                  <label for="pref">Preferred day and time</label>
+                  <input id="pref" type="text" name="time-preference" placeholder="Thursday afternoon" />
+                </div>
+              </noscript>
+            </>
+          )}
+          <input type="hidden" name="time" data-time />
+        </fieldset>
+
+        <fieldset class="step" data-step="3">
+          <legend tabindex="-1">Where should Cory reach you?</legend>
+          <p class="book__summary" data-summary hidden></p>
+          <div class="field">
+            <label for="b-name">Your name</label>
+            <input id="b-name" type="text" name="name" autocomplete="name" required />
+            <p class="error" data-err="name" hidden>Add your name so Cory knows who to ask for.</p>
+          </div>
+          <div class="field">
+            <label for="b-phone">Phone number</label>
+            <input id="b-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="(804) 555-0123" required />
+            <p class="error" data-err="phone" hidden>Add a phone number with at least 10 digits.</p>
+          </div>
+          <div class="field" data-address-field hidden>
+            <label for="b-address">Address for the visit</label>
+            <input id="b-address" type="text" name="address" autocomplete="street-address" />
+            <p class="hint">Travel within Richmond, Henrico and Hanover. The travel fee is agreed before the visit.</p>
+            <p class="error" data-err="address" hidden>Add the address where Cory should meet you.</p>
+          </div>
+          <button class="btn btn--block" type="submit">Request This Time</button>
+          <Disclaimer />
+        </fieldset>
+
+        <div class="book__foot">
+          <button class="more" type="button" data-back hidden><Icon name="ph:arrow-left-bold" />Back</button>
+          <p class="soft">Rather talk? <a class="num" href={site.phone.href}>Call {site.phone.display}</a></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-book]')!;
+  const steps = [...form.querySelectorAll<HTMLElement>('[data-step]')];
+  const progress = [...document.querySelectorAll<HTMLElement>('[data-progress] li')];
+  const back = form.querySelector<HTMLButtonElement>('[data-back]')!;
+  const time = form.querySelector<HTMLInputElement>('[data-time]')!;
+  const summary = form.querySelector<HTMLElement>('[data-summary]')!;
+  const addressField = form.querySelector<HTMLElement>('[data-address-field]')!;
+  const addressInput = form.querySelector<HTMLInputElement>('#b-address')!;
+  let current = 0;
+  form.classList.add('is-stepped');
+
+  function go(i: number, focus = true) {
+    current = i;
+    steps.forEach((s, n) => s.classList.toggle('is-active', n === i));
+    progress.forEach((p, n) => {
+      p.classList.toggle('is-on', n === i);
+      p.classList.toggle('is-done', n < i);
+    });
+    back.hidden = i === 0;
+    if (i === 2) {
+      const svc = form.querySelector<HTMLInputElement>('input[name="service"]:checked');
+      summary.textContent = [svc?.value, time.value].filter(Boolean).join(' · ');
+      summary.hidden = !summary.textContent;
+      const needs = svc?.dataset.address === '1';
+      addressField.hidden = !needs;
+      addressInput.required = needs;
+    }
+    if (focus) steps[i].querySelector<HTMLElement>('legend')?.focus({ preventScroll: true });
+    if (focus) window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  // step 1: tap a tile
+  form.querySelectorAll<HTMLInputElement>('input[name="service"]').forEach((r) => {
+    // pointer taps advance; arrow keys only move the choice, Enter or Space confirms
+    r.addEventListener('click', (e) => { if ((e as MouseEvent).detail > 0) go(1); });
+    r.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { r.checked = true; e.preventDefault(); go(1); } });
+  });
+
+  // step 2: build the next six days, three windows each
+  const slots = form.querySelector<HTMLElement>('[data-slots]');
+  if (slots) {
+    const windows = JSON.parse(slots.dataset.windows!) as { id: string; hours: string }[];
+    const dayFmt = new Intl.DateTimeFormat('en-US', { weekday: 'long' });
+    const dateFmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
+    const start = new Date();
+    for (let d = 1; d <= 6; d++) {
+      const day = new Date(start.getFullYear(), start.getMonth(), start.getDate() + d);
+      const row = document.createElement('div');
+      row.className = 'slots__row';
+      const label = document.createElement('p');
+      label.className = 'slots__day';
+      label.innerHTML = `<strong>${d === 1 ? 'Tomorrow' : dayFmt.format(day)}</strong> <span class="num">${dateFmt.format(day)}</span>`;
+      row.appendChild(label);
+      for (const w of windows) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'slots__btn';
+        b.innerHTML = `${w.id}<span class="num">${w.hours}</span>`;
+        const value = `${dayFmt.format(day)}, ${dateFmt.format(day)}, ${w.id.toLowerCase()} (${w.hours})`;
+        b.setAttribute('aria-label', value);
+        b.addEventListener('click', () => {
+          slots.querySelectorAll('.is-picked').forEach((n) => n.classList.remove('is-picked'));
+          b.classList.add('is-picked');
+          time.value = value;
+          go(2);
+        });
+        row.appendChild(b);
+      }
+      slots.appendChild(row);
+    }
+  }
+  form.querySelector('[data-next]')?.addEventListener('click', () => go(2));
+  back.addEventListener('click', () => go(Math.max(0, current - 1)));
+
+  // preselect from /book/?service=mobile-notary
+  const pre = new URLSearchParams(location.search).get('service');
+  if (pre) {
+    const r = form.querySelector<HTMLInputElement>(`input[data-slug="${CSS.escape(pre)}"]`);
+    if (r) {
+      r.checked = true;
+      go(1, false);
+    }
+  }
+
+  // step 3: validate with plain messages
+  form.addEventListener('submit', (e) => {
+    const name = form.querySelector<HTMLInputElement>('#b-name')!;
+    const phone = form.querySelector<HTMLInputElement>('#b-phone')!;
+    const checks: [HTMLInputElement, string, boolean][] = [
+      [name, 'name', name.value.trim().length > 1],
+      [phone, 'phone', phone.value.replace(/\D/g, '').length >= 10],
+      [addressInput, 'address', !addressInput.required || addressInput.value.trim().length > 5],
+    ];
+    let first: HTMLInputElement | null = null;
+    for (const [input, key, ok] of checks) {
+      form.querySelector<HTMLElement>(`[data-err="${key}"]`)!.hidden = ok;
+      input.setAttribute('aria-invalid', String(!ok));
+      if (!ok && !first) first = input;
+    }
+    if (!form.querySelector('input[name="service"]:checked')) {
+      e.preventDefault();
+      go(0);
+      return;
+    }
+    if (first) {
+      e.preventDefault();
+      if (current !== 2) go(2, false);
+      first.focus();
+    }
+  });
+</script>
+
+<style>
+  .book { background: var(--paper); min-height: calc(100svh - var(--header-h)); padding-block: clamp(2rem, 5vw, 4rem) var(--section); }
+  .book__wrap { max-width: 46rem; }
+  .book h1 { font-size: var(--step-3); }
+  .book__progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 1.5rem 0 2rem; counter-reset: p; }
+  .book__progress li { counter-increment: p; font-size: 1rem; font-weight: 700; color: var(--ink-soft); padding-top: 0.6rem; border-top: 4px solid var(--line); transition: border-color 200ms ease, color 200ms ease; }
+  .book__progress li::before { content: counter(p) '. '; }
+  .book__progress li.is-on { color: var(--ink); border-color: var(--royal); }
+  .book__progress li.is-done { border-color: var(--brass); }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .step { margin-bottom: 3rem; }
+  .step legend { font-family: var(--font-display); font-weight: 600; font-size: var(--step-2); line-height: 1.15; padding: 0; margin-bottom: 1.25rem; outline: none; }
+  .is-stepped .step { display: none; margin-bottom: 0; }
+  .is-stepped .step.is-active { display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .is-stepped .step.is-active { animation: step-in 260ms var(--ease-out); }
+  }
+  @keyframes step-in { from { opacity: 0; transform: translateX(14px); } }
+
+  .pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .pick__tile {
+    position: relative; display: grid; gap: 0.6rem; align-content: center; justify-items: start; min-height: 6.5rem; padding: 1.1rem 1.2rem; margin: 0;
+    background: var(--white); border: 2px solid var(--line); border-radius: var(--radius-lg); cursor: pointer; font-weight: 700; font-size: 1.125rem; line-height: 1.2;
+    transition: transform 140ms var(--ease-out), border-color 160ms ease, background-color 160ms ease;
+  }
+  .pick__tile :global(svg) { width: 2rem; height: 2rem; color: var(--royal); }
+  .pick__tile input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; width: 100%; height: 100%; }
+  .pick__tile:has(input:checked) { border-color: var(--royal); background: #eaf0ff; }
+  .pick__tile:has(input:focus-visible) { outline: 3px solid var(--royal); outline-offset: 3px; }
+  .pick__tile:active { transform: scale(0.98); }
+  @media (hover: hover) and (pointer: fine) { .pick__tile:hover { border-color: var(--royal); } }
+
+  .book__hint { margin: -0.5rem 0 1.25rem; }
+  .slots { display: grid; gap: 0.5rem; }
+  :global(.slots__row) { display: grid; grid-template-columns: minmax(7.5rem, 1fr) repeat(3, minmax(0, 1fr)); gap: 0.5rem; align-items: center; padding-block: 0.5rem; border-top: 1px solid var(--line); }
+  :global(.slots__day) { line-height: 1.2; display: grid; }
+  :global(.slots__day span) { color: var(--ink-soft); font-size: 1rem; }
+  :global(.slots__btn) {
+    min-height: 3.5rem; display: grid; gap: 0.1rem; place-content: center; text-align: center; padding: 0.4rem 0.25rem;
+    font: 700 1.0625rem/1.1 var(--font-body); color: var(--ink); background: var(--white); border: 2px solid var(--line); border-radius: var(--radius); cursor: pointer;
+    transition: transform 140ms var(--ease-out), border-color 160ms ease, background-color 160ms ease;
+  }
+  :global(.slots__btn span) { font-weight: 500; font-size: 1rem; color: var(--ink-soft); }
+  :global(.slots__btn:active) { transform: scale(0.97); }
+  :global(.slots__btn.is-picked) { border-color: var(--royal); background: #eaf0ff; }
+  @media (hover: hover) and (pointer: fine) { :global(.slots__btn:hover) { border-color: var(--royal); } }
+
+  .book__summary { font-weight: 700; padding: 0.9rem 1.1rem; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 1.5rem; }
+  .step :global(.disclaimer) { margin-top: 1.25rem; }
+  .book__embed iframe { width: 100%; height: 42rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--white); margin-bottom: 1rem; }
+  .book__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .book__foot button { background: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; padding: 0; }
+  .book__foot a { font-weight: 700; display: inline-block; padding-block: 0.75rem; }
+  @media (max-width: 520px) {
+    :global(.slots__row) { grid-template-columns: repeat(3, 1fr); }
+    :global(.slots__day) { grid-column: 1 / -1; display: block; }
+  }
+</style>

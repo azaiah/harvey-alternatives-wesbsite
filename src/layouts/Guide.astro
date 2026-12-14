@@ -1,0 +1,48 @@
+---
+import { Icon } from 'astro-icon/components';
+import Base from './Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+import { guides } from '../config/guides';
+const { slug, description, service = '', ctaTitle = 'Want a hand with this?' } = Astro.props;
+const g = guides.find((x) => x.slug === slug)!;
+const others = guides.filter((x) => x.slug !== slug);
+---
+<Base title={`${g.title} | Harvey Alternatives`} description={description}>
+  <article>
+    <header class="guide-head dark">
+      <div class="wrap guide-head__in" data-enter>
+        <p style="--i:0"><a class="more" href="/guides/"><Icon name="ph:arrow-left-bold" />All guides</a></p>
+        <h1 style="--i:1">{g.title}</h1>
+        <p class="guide-head__meta soft num" style="--i:2">{g.minutes} minute read · General information, not advice</p>
+      </div>
+    </header>
+    <div class="section">
+      <div class="wrap guide-body">
+        <div class="prose">
+          <p class="answer">{g.answer}</p>
+          <slot />
+        </div>
+        <aside class="guide-side">
+          <Disclaimer />
+          <h2 class="guide-side__h">More guides</h2>
+          <ul>
+            {others.map((o) => <li><a class="more" href={`/guides/${o.slug}/`}>{o.title}</a></li>)}
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </article>
+  <CtaBand title={ctaTitle} service={service} />
+</Base>
+<style>
+  .guide-head { background: var(--navy-900); }
+  .guide-head__in { padding-block: clamp(2.5rem, 6vw, 5rem); display: grid; gap: 1rem; }
+  .guide-head h1 { font-size: var(--step-3); max-width: 20ch; }
+  .guide-head__meta { font-size: var(--step--1); }
+  .guide-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .guide-side { display: grid; gap: 1rem; position: sticky; top: calc(var(--header-h) + 2rem); }
+  .guide-side__h { font: 700 1rem/1.2 var(--font-body); color: var(--ink-soft); margin-top: 1rem; }
+  .guide-side :global(.more) { line-height: 1.3; padding-block: 0.6rem; }
+  @media (max-width: 900px) { .guide-body { grid-template-columns: 1fr; } .guide-side { position: static; } }
+</style>

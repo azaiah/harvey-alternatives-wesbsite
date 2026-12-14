@@ -1,0 +1,49 @@
+---
+// Loose papers settle into a squared stack as the section scrolls into view.
+const sheets = [
+  { x: '-46%', y: '18%', r: '-17deg' },
+  { x: '38%', y: '-22%', r: '13deg' },
+  { x: '-30%', y: '-30%', r: '8deg' },
+  { x: '44%', y: '24%', r: '-9deg' },
+  { x: '6%', y: '-8%', r: '4deg' },
+];
+---
+<div class="stack" data-inview aria-hidden="true">
+  {sheets.map((s, i) => (
+    <div class="sheet" style={`--x:${s.x};--y:${s.y};--r:${s.r};--n:${i}`}>
+      <i class="sheet__head"></i><i></i><i></i><i class="short"></i><i></i><i class="short"></i>
+      {i === sheets.length - 1 && <b class="sheet__tab">Filed</b>}
+    </div>
+  ))}
+</div>
+<style>
+  .stack { position: relative; width: min(70%, 15rem); aspect-ratio: 8.5 / 11; margin: 3rem auto; }
+  .sheet {
+    position: absolute; inset: 0; background: var(--white); border-radius: 4px; padding: 13% 12%;
+    display: grid; align-content: start; gap: 6%;
+    box-shadow: 0 1px 1px rgb(8 25 49 / 0.12), 0 10px 24px -10px rgb(8 25 49 / 0.35);
+    transform: translate(0, calc(var(--n) * -5px)) rotate(0deg);
+  }
+  .sheet i { display: block; height: 0.42rem; border-radius: 2px; background: #d9e0ec; }
+  .sheet i.short { width: 62%; }
+  .sheet .sheet__head { height: 0.8rem; width: 48%; background: var(--navy-700); margin-bottom: 6%; }
+  .sheet__tab {
+    position: absolute; right: 9%; bottom: 8%; font: 700 0.8rem/1 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--brass-ink); border: 2px solid var(--brass); padding: 0.4rem 0.6rem; border-radius: 3px; transform: rotate(-6deg);
+  }
+  @keyframes settle {
+    from { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+    to { transform: translate(0, calc(var(--n) * -5px)) rotate(0deg); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* scroll-linked where the browser supports it */
+    @supports (animation-timeline: view()) {
+      .sheet { animation: settle linear both; animation-timeline: view(); animation-range: entry 15% cover 48%; }
+    }
+    /* otherwise: play once when it comes into view */
+    @supports not (animation-timeline: view()) {
+      :global(.js) .sheet { transform: translate(var(--x), var(--y)) rotate(var(--r)); transition: transform 900ms var(--ease-in-out); transition-delay: calc(var(--n) * 70ms); }
+      :global(.js) .stack.is-in .sheet { transform: translate(0, calc(var(--n) * -5px)) rotate(0deg); }
+    }
+  }
+</style>

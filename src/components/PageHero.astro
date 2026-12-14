@@ -1,0 +1,29 @@
+---
+const { title, lede = '', narrow = false } = Astro.props;
+---
+<section class:list={['phero dark', { 'phero--narrow': narrow }]}>
+  <div class="wrap phero__in">
+    <div class="phero__copy" data-enter>
+      <h1 style="--i:0">{title}</h1>
+      {lede && <p class="lede" style="--i:1">{lede}</p>}
+      <div class="phero__slot" style="--i:2"><slot /></div>
+    </div>
+    <div class="phero__aside" data-enter><div style="--i:2"><slot name="aside" /></div></div>
+  </div>
+</section>
+<style>
+  .phero { background: radial-gradient(50rem 28rem at 85% 40%, #0e2a4d, var(--navy-900) 70%); overflow: hidden; }
+  .phero :global(.svc-art img) { display: block; width: 100%; height: auto; border-radius: 28px; mask-image: radial-gradient(closest-side, #000 70%, transparent); }
+  .phero__in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(3rem, 7vw, 6rem); }
+  .phero__copy { display: grid; gap: 1.5rem; justify-items: start; }
+  .phero h1 { font-size: var(--step-3); max-width: 18ch; }
+  .phero :global(.lede) { max-width: 44ch; }
+  .phero__slot:empty { display: none; }
+  .phero--narrow .phero__in { grid-template-columns: 1fr; }
+  .phero--narrow .phero__aside { display: none; }
+  @media (max-width: 860px) {
+    .phero__in { grid-template-columns: 1fr; }
+    .phero__aside { max-width: 13rem; }
+    .phero__aside:not(:has(*:not(div:empty))) { display: none; }
+  }
+</style>

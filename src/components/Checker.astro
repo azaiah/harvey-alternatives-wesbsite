@@ -1,0 +1,215 @@
+---
+// Virginia LLC Good Standing Checker. One dropdown in, two dates out.
+// Rules verified against scc.virginia.gov (see sources in src/config/site.ts).
+import { Icon } from 'astro-icon/components';
+import { sources } from '../config/site';
+const { compact = false, onDark = false } = Astro.props;
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const id = compact ? 'checker-home' : 'checker';
+---
+<div class:list={['checker', { 'checker--compact': compact, 'checker--dark': onDark }]} data-checker>
+  <div class="checker__ask">
+    <label for={`${id}-month`}>What month was your LLC formed?</label>
+    <div class="checker__row">
+      <select id={`${id}-month`} name="month" data-month>
+        <option value="">Pick a month</option>
+        {months.map((m, i) => <option value={i}>{m}</option>)}
+      </select>
+      <button class="btn" type="button" data-go>Check My Due Date</button>
+    </div>
+    <p class="error" data-error hidden>Pick the month first, then tap Check My Due Date.</p>
+    <noscript><p class="hint">This tool needs JavaScript. The rule: the $50 fee is due the last day of the month your LLC was formed, every year.</p></noscript>
+  </div>
+
+  <div class="checker__result" data-result hidden aria-live="polite">
+    <div class="cal" data-cal aria-hidden="true">
+      <div class="cal__rings"><i></i><i></i></div>
+      <div class="cal__page" data-page>
+        <span class="cal__month" data-cal-month></span>
+        <span class="cal__day num" data-cal-day></span>
+        <span class="cal__year num" data-cal-year></span>
+      </div>
+    </div>
+    <div class="checker__facts">
+      <h3 class="checker__due">Your next <span class="num">$50</span> annual registration fee is due <strong data-due></strong>.</h3>
+      <p class="checker__new" data-new-note><strong>Formed this year?</strong> Your first fee comes the year after you formed, so add one year to these dates.</p>
+      <dl class="checker__dl">
+        <div>
+          <dt>If it is not paid by then</dt>
+          <dd>The SCC adds a <span class="num">$25</span> late penalty.</dd>
+        </div>
+        <div>
+          <dt>Automatic cancellation date</dt>
+          <dd>If it is still unpaid, the SCC cancels the LLC on <strong data-cancel></strong>.</dd>
+        </div>
+        <div data-prev-row>
+          <dt>Missed the last one?</dt>
+          <dd data-prev></dd>
+        </div>
+      </dl>
+      <div class="btn-row checker__cta">
+        <a class="btn" href="/book/?service=compliance-good-standing">Behind? Book a catch-up session</a>
+      </div>
+    </div>
+  </div>
+
+  {!compact && (
+    <form class="checker__remind" name="reminder" method="POST" action="/thanks/?for=reminder" data-netlify="true" netlify-honeypot="company" data-remind hidden>
+      <input type="hidden" name="form-name" value="reminder" />
+      <input type="hidden" name="formation-month" data-remind-month />
+      <input type="hidden" name="next-due-date" data-remind-due />
+      <p class="visually-hidden"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off" /></label></p>
+      <label for="remind-email">Email me before my due date</label>
+      <div class="checker__row">
+        <input id="remind-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+        <button class="btn btn--royal" type="submit">Remind Me</button>
+      </div>
+      <p class="hint">One reminder a few weeks before the date. No other email.</p>
+    </form>
+  )}
+
+  <p class="checker__source">
+    <Icon name="ph:bank" />
+    <span>General information from the Virginia State Corporation Commission, not advice. Rules checked {sources.verifiedOn}. Confirm your own dates on the SCC site:
+      <a href={sources.sccFees} rel="noopener">Annual registration fees</a>.</span>
+  </p>
+</div>
+
+<script>
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const lastDay = (y: number, m: number) => new Date(y, m + 1, 0);
+  const fmt = (d: Date) => `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function compute(m: number, now = new Date()) {
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let y = today.getFullYear();
+    if (lastDay(y, m) < today) y += 1;
+    const due = lastDay(y, m);
+    const cancel = lastDay(y, m + 3); // last day of the third month after the due date
+    const prevDue = lastDay(y - 1, m);
+    const prevCancel = lastDay(y - 1, m + 3);
+    return { due, cancel, prevDue, prevCancel, prevCancelPassed: prevCancel < today };
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-checker]').forEach((root) => {
+    const select = root.querySelector<HTMLSelectElement>('[data-month]')!;
+    const go = root.querySelector<HTMLButtonElement>('[data-go]')!;
+    const result = root.querySelector<HTMLElement>('[data-result]')!;
+    const error = root.querySelector<HTMLElement>('[data-error]')!;
+    const cal = root.querySelector<HTMLElement>('[data-cal]')!;
+    const page = root.querySelector<HTMLElement>('[data-page]')!;
+    const remind = root.querySelector<HTMLFormElement>('[data-remind]');
+    const q = (s: string) => root.querySelector<HTMLElement>(s)!;
+
+    function show() {
+      if (select.value === '') {
+        error.hidden = false;
+        select.focus();
+        return;
+      }
+      error.hidden = true;
+      const m = Number(select.value);
+      const r = compute(m);
+      const first = result.hidden;
+
+      // calendar page turns to the due date
+      if (!first && !reduce.matches) {
+        cal.querySelectorAll('.cal__page--old').forEach((n) => n.remove());
+        const old = page.cloneNode(true) as HTMLElement;
+        old.classList.add('cal__page--old');
+        old.removeAttribute('data-page');
+        cal.appendChild(old);
+        old
+          .animate(
+            [
+              { transform: 'perspective(700px) rotateX(0deg)', opacity: 1 },
+              { transform: 'perspective(700px) rotateX(-95deg)', opacity: 0.2 },
+            ],
+            { duration: 300, easing: 'cubic-bezier(0.77, 0, 0.175, 1)', fill: 'forwards' }
+          )
+          .finished.then(() => old.remove())
+          .catch(() => old.remove());
+      }
+      q('[data-cal-month]').textContent = MONTHS[r.due.getMonth()];
+      q('[data-cal-day]').textContent = String(r.due.getDate());
+      q('[data-cal-year]').textContent = String(r.due.getFullYear());
+      q('[data-due]').textContent = fmt(r.due);
+      q('[data-cancel]').textContent = fmt(r.cancel);
+      q('[data-prev]').textContent = r.prevCancelPassed
+        ? `If the fee due ${fmt(r.prevDue)} was never paid, the cancellation date was ${fmt(r.prevCancel)}. A canceled LLC can usually be reinstated within five years.`
+        : `If the fee due ${fmt(r.prevDue)} is still unpaid, the cancellation date is ${fmt(r.prevCancel)}. There is still time to catch up.`;
+
+      result.hidden = false;
+      if (remind) {
+        remind.hidden = false;
+        remind.querySelector<HTMLInputElement>('[data-remind-month]')!.value = MONTHS[m];
+        remind.querySelector<HTMLInputElement>('[data-remind-due]')!.value = fmt(r.due);
+      }
+      if (first && !reduce.matches) {
+        page.animate(
+          [
+            { transform: 'perspective(700px) rotateX(-70deg)', opacity: 0 },
+            { transform: 'perspective(700px) rotateX(0deg)', opacity: 1 },
+          ],
+          { duration: 420, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+        );
+      }
+    }
+
+    go.addEventListener('click', show);
+    select.addEventListener('change', () => {
+      if (select.value !== '') show();
+    });
+
+    // deep link: /good-standing-checker/?month=3
+    const pre = new URLSearchParams(location.search).get('month');
+    if (pre !== null && /^([0-9]|1[01])$/.test(pre) && !root.classList.contains('checker--compact')) {
+      select.value = pre;
+      show();
+    }
+  });
+</script>
+
+<style>
+  .checker { display: grid; gap: 2rem; }
+  .checker__ask label { font-family: var(--font-display); font-size: var(--step-2); font-weight: 600; line-height: 1.15; margin-bottom: 1rem; }
+  .checker__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem; max-width: 40rem; }
+  .checker__result { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; padding-top: 2rem; border-top: 2px solid var(--brass); }
+  .checker__due { font-size: var(--step-2); font-weight: 500; line-height: 1.2; }
+  .checker__due strong { font-weight: 700; white-space: nowrap; }
+  .checker__dl { margin: 1.5rem 0 0; display: grid; gap: 1rem; }
+  .checker__dl dt { font-weight: 700; }
+  .checker__dl dd { margin: 0; color: var(--ink-soft); }
+  .checker__dl dd strong { color: var(--ink); white-space: nowrap; }
+  .checker__cta { margin-top: 1.75rem; }
+  .checker__cta .btn { white-space: normal; text-align: center; line-height: 1.2; }
+  .checker__remind { padding: 1.5rem; background: var(--paper); border-radius: var(--radius-lg); }
+  .checker__source { display: flex; gap: 0.75rem; font-size: var(--step--1); color: var(--ink-soft); max-width: 68ch; }
+  .checker__source svg { width: 1.4rem; height: 1.4rem; flex: none; margin-top: 0.15rem; color: var(--brass-ink); }
+
+  .checker--dark .checker__dl dd, .checker--dark .checker__source, .checker--dark .hint { color: var(--on-dark-soft); }
+  .checker--dark .checker__dl dd strong { color: var(--on-dark); }
+  .checker--dark .checker__source svg { color: var(--brass); }
+  .checker--dark .error { color: #ffb4a8; }
+  .checker--dark select { border-color: transparent; }
+
+  /* the calendar */
+  .cal { position: relative; width: clamp(8.5rem, 22vw, 11.5rem); aspect-ratio: 1 / 1.08; filter: drop-shadow(0 14px 22px rgb(5 15 32 / 0.28)); }
+  .cal__rings { position: absolute; inset: -0.45rem 22% auto; display: flex; justify-content: space-between; z-index: 3; }
+  .cal__rings i { width: 0.6rem; height: 1.3rem; border-radius: 999px; background: var(--navy-950); border: 2px solid var(--brass); }
+  .cal__page {
+    position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: center;
+    background: var(--white); color: var(--ink); border-radius: 10px; overflow: hidden; transform-origin: 50% 0; backface-visibility: hidden;
+  }
+  .cal__page--old { z-index: 2; }
+  .cal__month { width: 100%; text-align: center; background: var(--royal); color: var(--white); font-weight: 700; font-size: clamp(0.95rem, 2.4vw, 1.15rem); padding: 0.85rem 0.25rem 0.5rem; letter-spacing: 0.02em; }
+  .cal__day { font-family: var(--font-display); font-weight: 600; font-size: clamp(3.4rem, 9vw, 4.9rem); line-height: 1; }
+  .cal__year { font-weight: 700; color: var(--ink-soft); padding-bottom: 0.7rem; font-size: 1rem; }
+
+  @media (max-width: 640px) {
+    .checker__row { grid-template-columns: 1fr; }
+    .checker__result { grid-template-columns: 1fr; }
+    .cal { width: 8.5rem; }
+  }
+</style>

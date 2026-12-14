@@ -1,0 +1,15 @@
+---
+// A checklist that ticks itself off when it scrolls into view.
+const { items, no = false } = Astro.props as { items: string[]; no?: boolean };
+---
+<ul class:list={['ticks', { 'ticks--no': no }]} data-ticks>
+  {items.map((item, i) => (
+    <li style={`--i:${i}`}>
+      <svg class="tick" viewBox="0 0 28 28" aria-hidden="true">
+        <circle cx="14" cy="14" r="12.5" />
+        {no ? <path d="M9 9l10 10M19 9L9 19" /> : <path d="M8 14.5l4.2 4.2L20.5 10" />}
+      </svg>
+      <span set:html={item} />
+    </li>
+  ))}
+</ul>

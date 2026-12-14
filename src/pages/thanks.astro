@@ -1,0 +1,40 @@
+---
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import Seal from '../components/Seal.astro';
+import { site } from '../config/site';
+---
+<Base title="Thank you | Harvey Alternatives" description="Your request reached Cory Harvey." noindex>
+  <section class="thanks dark">
+    <div class="wrap thanks__in">
+      <div class="thanks__seal"><Seal label="Received with thanks" /></div>
+      <div class="thanks__copy">
+        <h1 data-thanks-title>Got it. Thank you.</h1>
+        <p class="lede" data-thanks-text>Cory will call or text you to confirm, usually the same day.</p>
+        <div class="btn-row">
+          <a class="btn" href={site.phone.href}><Icon name="ph:phone-fill" />Call Now</a>
+          <a class="btn btn--ghost" href="/">Back to home</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  const kind = new URLSearchParams(location.search).get('for');
+  const copy: Record<string, [string, string]> = {
+    reminder: ['You are on the reminder list.', 'Cory will email you a few weeks before your due date. Nothing else.'],
+    message: ['Message received. Thank you.', 'Cory reads every message himself and will call you back, usually the same day.'],
+    booking: ['Request received. Thank you.', 'Cory will call or text you to confirm the exact time, usually the same day.'],
+  };
+  if (kind && copy[kind]) {
+    document.querySelector('[data-thanks-title]')!.textContent = copy[kind][0];
+    document.querySelector('[data-thanks-text]')!.textContent = copy[kind][1];
+  }
+</script>
+<style>
+  .thanks { background: var(--navy-900); min-height: calc(100svh - var(--header-h)); display: grid; align-items: center; padding-block: var(--section); }
+  .thanks__in { display: grid; grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .thanks__copy { display: grid; gap: 1.5rem; justify-items: start; }
+  .thanks h1 { font-size: var(--step-3); }
+  @media (max-width: 760px) { .thanks__in { grid-template-columns: 1fr; } .thanks__seal { max-width: 10rem; } .thanks__seal :global(.seal) { margin-inline: 0; } }
+</style>

@@ -1,0 +1,29 @@
+---
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import PaperStack from '../components/PaperStack.astro';
+import { site } from '../config/site';
+---
+<Base title="Page not found | Harvey Alternatives" description="That page is not here." noindex>
+  <section class="nf dark">
+    <div class="wrap nf__in">
+      <div class="nf__copy">
+        <h1>That page was misfiled.</h1>
+        <p class="lede">It is not here, but Cory is. Try one of these.</p>
+        <div class="btn-row">
+          <a class="btn" href="/book/">Book Cory</a>
+          <a class="btn btn--ghost" href={site.phone.href}><Icon name="ph:phone-fill" />Call Now</a>
+        </div>
+        <p><a class="more" href="/">Back to home <Icon name="ph:arrow-right-bold" /></a></p>
+      </div>
+      <PaperStack />
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { background: var(--navy-900); min-height: calc(100svh - var(--header-h)); display: grid; align-items: center; padding-block: var(--section); overflow: hidden; }
+  .nf__in { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 3rem; align-items: center; }
+  .nf__copy { display: grid; gap: 1.5rem; justify-items: start; }
+  .nf h1 { font-size: var(--step-3); }
+  @media (max-width: 760px) { .nf__in { grid-template-columns: 1fr; } }
+</style>
